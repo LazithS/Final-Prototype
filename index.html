@@ -3,9 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oracle Fridge</title>
+  <title>Fridge Oracle</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Oracle Fridge Homepage</h1>
+
+  <!-- TOP BAR -->
+  <header>
+    <button>&lt; Home</button>
+    <h1>Fridge Oracle</h1>
+    <div class="header-status">
+      <span>Secure Mode</span>
+      <span>|</span>
+      <time>Tue, Nov 19 • 5:24 PM</time>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN LAYOUT -->
+  <div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="panel sidebar-nav">
+      <nav>
+        <ul class="nav-links">
+          <li class="active">Dashboard</li>
+          <li>Recipes</li>
+          <li>Fridge Inventory</li>
+          <li>Activity Log</li>
+          <li>Settings</li>
+        </ul>
+      </nav>
+
+      <div class="privacy-toggle">
+        <label>
+          <strong>Privacy Zone</strong>
+          <input type="checkbox">
+        </label>
+        <p><small>Camera tracking off for shared areas.</small></p>
+      </div>
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <main class="panel main-content">
+      
+      <!-- Greeting Section -->
+      <section class="greeting-bar">
+        <div>
+          <h2>Good Evening!</h2>
+          <p>Here's what's happening with your fridge.</p>
+        </div>
+        <button>Sync with Phone</button>
+      </section>
+
+      <!-- 3 Top Summary Cards -->
+      <section class="kpi-grid">
+        <div class="card">
+          <strong>3 Items</strong>
+          <p><small>on your grocery list</small></p>
+        </div>
+        <div class="card">
+          <strong>2 Expiring Soon</strong>
+          <p><small>within 48 hours</small></p>
+        </div>
+        <div class="card">
+          <strong>Your Diet</strong>
+          <p><small>High-Protein</small></p>
+        </div>
+      </section>
+
+      <!-- Inventory & Recipes Split -->
+      <section class="middle-grid">
+        <!-- Fridge Inventory Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Fridge Inventory</h3>
+            <a href="#">View All &rarr;</a>
+          </div>
+          <table class="inventory-table">
+            <tr><td>Milk</td><td>1 carton</td><td>Fresh</td></tr>
+            <tr><td>Spinach</td><td>1 bag</td><td>Expires in 2 days</td></tr>
+            <tr><td>Berries</td><td>1 container</td><td>Expires today</td></tr>
+            <tr><td>Eggs</td><td>6 count</td><td>Fresh</td></tr>
+            <tr><td>Cheese</td><td>1 block</td><td>Unknown</td></tr>
+          </table>
+        </div>
+
+        <!-- Suggested Recipes Card -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Suggested Recipes</h3>
+            <a href="#">View All &rarr;</a>
+          </div>
+          <div class="recipe-preview">
+            <div class="img-placeholder"></div>
+            <div>
+              <h4>Chicken Stir Fry</h4>
+              <p><small>Uses: Chicken, Bell Peppers, Broccoli, Garlic</small></p>
+              <button class="recipe-btn">View Recipe &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Alerts Section -->
+      <section class="card">
+        <div class="card-header">
+          <h3>Alerts &amp; Notifications</h3>
+          <a href="#">See All &rarr;</a>
+        </div>
+        <div class="alert-item">
+          <div>
+            <strong>Spinach is expiring in 2 days (Nov 21).</strong>
+            <p><small>Consider using it soon!</small></p>
+          </div>
+          <span>1h ago</span>
+        </div>
+        <div class="alert-item">
+          <div>
+            <strong>A roommate removed Almonds from the fridge.</strong>
+            <p><small>View activity log for details.</small></p>
+          </div>
+          <span>2h ago</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel right-panel">
+      
+      <!-- Quick Actions Grid -->
+      <section>
+        <h3>Quick Actions</h3>
+        <div class="actions-grid">
+          <button class="action-btn">Dispense Drink</button>
+          <button class="action-btn">Adjust Lights</button>
+          <button class="action-btn">Scan Barcode</button>
+          <button class="action-btn">Update Quantity</button>
+          <button class="action-btn">Start Cooking Guide</button>
+          <button class="action-btn">Order Groceries</button>
+        </div>
+      </section>
+
+      <!-- Security & Controls -->
+      <section>
+        <h3>Security &amp; Controls</h3>
+        <ul class="controls-list">
+          <li><span>View Activity Log</span><span>&gt;</span></li>
+          <li><span>Manage Privacy Zones</span><span>&gt;</span></li>
+          <li><span>Settings</span><span>&gt;</span></li>
+        </ul>
+      </section>
+
+    </aside>
+
+  </div>
+
 </body>
 </html>
