@@ -212,14 +212,163 @@ function displayGroceryList() {
 // Alerts/Notifications
 // ---------------------------------
 
+function updateDashboard() {
+  const cards = document.querySelectorAll(".kpi-grid .card");
+  cards[0].querySelector("strong").textContent = `${groceryList.length} Items`;
+
+  const expiringItems = inventory.filter(item => item.status.toLowerCase().includes("expires"));
+  cards[1].querySelector("strong").textContent = `${expiringItems.length} Expiring Soon`;
+}
+
+// update will alert based on current inventory
+function displayAlerts() {
+  const alertSection = document.querySelectorAll(".main-content > .card")[0];
+  const expiringItems = inventory.filter(item => item.status.toLowerCase().includes("expires"));
+
+  alertSection.innerHTML = `
+    <div class="card-header">
+      <h3>Alerts & Notifications</h3>
+    </div>
+
+    ${expiringItems.length > 0
+      ? expiringItems.map(item=> `
+      <div class="alert-item">
+          <div>
+              <strong>${item.name} ${item.status}.</strong>
+              <p><small>Consider using it in an upcoming meal!</small></p>
+          </div>
+      </div> `).join("")
+      : "<p>No food expiration alerts right now.</p>"
+    }
+    <div class="alert-item">
+            <div>
+                <strong>Your meal plan has been updated.</strong>
+                <p><small>Recipes are based on your current inventory.</small></p>
+            </div>
+        </div>
+    `;
+}
+
+// -------------------------
+// Phone sync & privacy
+// -------------------------
+
+// simulate sending updates to mobile app
+fucnction syncWithPhone() {
+  alert(
+    "Synchronization complete!\n\n" +
+    "Your phone has received:\n" +
+    "- Updated refrigerator inventory\n" +
+    "- Your generated meal plan\n" +
+    "- Your automatic grocery list\n" +
+    "- Food expiration reminders"
+  );
+}
+
+// privacy zone setting
+function privacy() {
+  const checkbox = document.querySelector(".privacy-toggle input");
+
+  if (checkbox.checked) {
+    alert("Privacy Zone enabled. Camera tracking is disabled.");
+  } else {
+    alert("Privacy Zone disabled. Camera tracking is enabled.");
+  }
+}
+
+// ---------------
+// quick actions
+// ---------------
+
+// simulate automatic fridge scanning
+function startFridgeScan() {
+  scanFridge();
+}
+
+// open a cooking guide
+function startCookingGuide() {
+  const mealPlan = generateMealPlan();
+  viewMeal(0);
+}
+
+// simulate grocery ordering
+function orderGroceries() {
+  displayGroceryList();
+
+  if (groceryList.length > 0) {
+    alert("Your grocery list is ready for checkout!");
+  }
+}
+
+// Internal fridge light control
+function adjustLights() {
+  const brightness = prompt("Enert refrigerator light brightness (0-100):");
+
+  if(brightness === null) return;
+
+  const level = Number(brightness);
+
+  if (!Number.isInteger(level) || level < 0 || level > 100) {
+    alert("Enter a number between 0 and 100.");
+    return;
+  }
+  alert(`Refridgerator brightness set to ${level}%.`);
+}
+
+// drink dispenser
+function dispenseDrink() {
+  alert("Your drink is being dispensed!");
+}
 
 
+// -----------------------------
+// connecting ervything to HTML
+// -----------------------------
 
+// display inital information
+document.addEventListener("DOMContentLoaded", function () {
+  displayIventory();
+  generateMealPlan();
+  displayAlerts();
+  updateDashboard();
 
+  // syn with phone button
+  document.querySelector(".greeting-bar button").addEventListener("click", syncWithPhone);
 
+  // grocery list card
+  document.querySelector(".kpi-grid .card").addEventListener("click", displayGroceryList);
 
+  // view recipe button
+  document.querySelector(".recipe-btn").addEventListener("click", function () {
+    viewMeal(0);
+  });
 
+  // privacy checkbox
+  document.querySelector(".privacy-toggle input").addEventListener("change", togglePrivacy);
 
+  //quick action buttons
+  const actionButtons = document.querySelector(".action-btn");
 
+  // Button 1: Dispense Drink
+    actionButtons[0].addEventListener("click", dispenseDrink);
 
+  // Button 2: Adjust Lights
+  actionButtons[1].addEventListener("click", adjustLights);
 
+  // Button 3: Scan Barcode -> Scan Fridge
+  actionButtons[2].textContent = "Scan Fridge";
+  actionButtons[2].addEventListener("click", startFridgeScan);
+
+  // Button 4: Update Quantity -> View Inventory
+  actionButtons[3].textContent = "View Inventory";
+  actionButtons[3].addEventListener("click", function () {
+      alert("Current Refrigerator Inventory:\n\n" + inventory.map(item => `${item.name}: ${item.quantity} (${item.status})`).join("\n"));
+  });
+
+  // Button 5: Start Cooking Guide
+  actionButtons[4].addEventListener("click", startCookingGuide);
+
+  // Button 6: Order Groceries
+  actionButtons[5].addEventListener("click", orderGroceries);
+
+});
