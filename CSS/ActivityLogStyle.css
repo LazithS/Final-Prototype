@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+body {
+  background: #f8f7f3;
+  padding: 20px;
+  color: #1a1a1a;
+}
+
+/* Top Header */
+header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  min-height: 40px;
+}
+
+header h1 {
+  text-align: center;
+}
+
+.home-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 18px;
+  background-color: #ffffff;
+  border: 1px solid #333;
+  border-radius: 20px;
+  color: #1a1a1a;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.home-btn:hover {
+  background-color: #e6e4de;
+}
+
+.header-status {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Main Single Panel */
+.panel {
+  background: #ffffff;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  height: calc(100vh - 90px);
+  gap: 20px;
+  overflow: hidden;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.pill-btn {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  background-color: #fafafa;
+  border: 1px solid #777;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-btn:hover {
+  background-color: #e6e4de;
+  border-color: #333;
+}
+
+.pill-btn.active {
+  background-color: #dcdcdc;
+  border-color: #333;
+  font-weight: 700;
+}
+
+/* Scrollable Log Feed */
+.card {
+  border: 1px solid #777;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.log-feed-card {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.log-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.log-main p {
+  margin-top: 4px;
+  color: #555;
+}
+
+.log-time {
+  font-size: 0.85rem;
+  color: #555;
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.tag {
+  display: inline-block;
+  min-width: 78px;
+  text-align: center;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid #777;
+  background-color: #f4f3ef;
+}
+
+.tag-alert {
+  background-color: #f7e6e6;
+  border-color: #b87a7a;
+}
+
+.tag-inventory {
+  background-color: #e6f0e8;
+  border-color: #7da185;
+}
+
+.tag-security {
+  background-color: #e8ecf5;
+  border-color: #7d8cb3;
+}

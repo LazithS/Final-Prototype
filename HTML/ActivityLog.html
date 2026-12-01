@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Oracle - Activity Log</title>
+  <link rel="stylesheet" href="../CSS/ActivityLogStyle.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header>
+    <a href="index.html" class="home-btn">&lt; Home</a>
+    <h1>Fridge Oracle</h1>
+    <div class="header-status">
+      <span>Secure Mode</span>
+      <span>|</span>
+      <time id="current-time"></time>
+    </div>
+  </header>
+
+  <!-- SINGLE PANEL ACTIVITY LOG -->
+  <main class="panel main-content">
+    
+    <!-- Header & Filter Buttons -->
+    <section class="log-header">
+      <div>
+        <h2>Activity Log</h2>
+        <p>Recent fridge events, inventory changes, and security alerts.</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="pill-btn active" data-filter="all">All</button>
+        <button type="button" class="pill-btn" data-filter="inventory">Inventory</button>
+        <button type="button" class="pill-btn" data-filter="alerts">Alerts</button>
+        <button type="button" class="pill-btn" data-filter="security">Security</button>
+      </div>
+    </section>
+
+    <!-- Scrollable Activity Feed -->
+    <section class="card log-feed-card">
+      <div class="log-list" id="log-list">
+        
+        <div class="log-item" data-category="alerts">
+          <div class="log-main">
+            <span class="tag tag-alert">Alert</span>
+            <div>
+              <strong>Spinach is expiring in 2 days (Nov 21).</strong>
+              <p><small>Automated freshness check • Shelf 2</small></p>
+            </div>
+          </div>
+          <span class="log-time">1h ago</span>
+        </div>
+
+        <div class="log-item" data-category="inventory">
+          <div class="log-main">
+            <span class="tag tag-inventory">Inventory</span>
+            <div>
+              <strong>A roommate removed Almonds from the fridge.</strong>
+              <p><small>Quantity updated: 1 bag &rarr; 0 bags</small></p>
+            </div>
+          </div>
+          <span class="log-time">2h ago</span>
+        </div>
+
+        <div class="log-item" data-category="inventory">
+          <div class="log-main">
+            <span class="tag tag-inventory">Inventory</span>
+            <div>
+              <strong>Added Milk (1 carton) via Barcode Scan.</strong>
+              <p><small>Status marked as Fresh • Door Rack</small></p>
+            </div>
+          </div>
+          <span class="log-time">5h ago</span>
+        </div>
+
+        <div class="log-item" data-category="security">
+          <div class="log-main">
+            <span class="tag tag-security">Security</span>
+            <div>
+              <strong>Privacy Zone toggled OFF for shared areas.</strong>
+              <p><small>Changed from local fridge touchscreen</small></p>
+            </div>
+          </div>
+          <span class="log-time">Yesterday, 8:15 PM</span>
+        </div>
+
+        <div class="log-item" data-category="security">
+          <div class="log-main">
+            <span class="tag tag-security">Security</span>
+            <div>
+              <strong>Phone sync completed with Owner Device.</strong>
+              <p><small>Grocery list &amp; diet preferences updated</small></p>
+            </div>
+          </div>
+          <span class="log-time">Yesterday, 6:40 PM</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE CLOCK & FILTER SCRIPT -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const datePart = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      const timePart = now.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+      const timeEl = document.getElementById('current-time');
+      timeEl.textContent = `${datePart} • ${timePart}`;
+      timeEl.setAttribute('datetime', now.toISOString());
+    }
+
+    updateClock();
+    setTimeout(() => {
+      updateClock();
+      setInterval(updateClock, 60000);
+    }, (60 - new Date().getSeconds()) * 1000);
+
+    const filterButtons = document.querySelectorAll('#filter-bar .pill-btn');
+    const logItems = document.querySelectorAll('.log-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        logItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
