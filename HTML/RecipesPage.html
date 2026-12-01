@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Oracle - Recipes</title>
+  <link rel="stylesheet" href="CSS/RecipePageStyle.css">
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header>
+    <a href="#" class="home-btn" aria-label="Home">&#8962;</a>
+    <h1>Fridge Oracle</h1>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    
+    <!-- LEFT SCROLLABLE LIST -->
+    <aside class="food-list" id="food-list">
+      <div class="food-card active" 
+           data-name="Chicken Stir Fry" 
+           data-desc="Quick high-protein vegetable and chicken skillet." 
+           data-recipe="Ingredients: Chicken breast, bell peppers, broccoli, soy sauce.&#10;&#10;Instructions: Cook chicken in hot oil, add vegetables, toss with sauce.">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Chicken Stir Fry</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Berry Spinach Salad" 
+           data-desc="Fresh spinach greens topped with mixed berries." 
+           data-recipe="Ingredients: Baby spinach, strawberries, blueberries, vinaigrette.&#10;&#10;Instructions: Toss spinach and berries in a bowl and drizzle with dressing.">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Berry Spinach Salad</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Cheesy Scrambled Eggs" 
+           data-desc="Fluffy scrambled eggs folded with cheddar cheese." 
+           data-recipe="Ingredients: 3 eggs, shredded cheese, butter, salt, pepper.&#10;&#10;Instructions: Whisk eggs, cook gently in buttered pan, fold in cheese.">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Cheesy Scrambled Eggs</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Food Name 4" 
+           data-desc="Brief description of food 4." 
+           data-recipe="Ingredients + Cooking Instructions for Food 4">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Food Name</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Food Name 5" 
+           data-desc="Brief description of food 5." 
+           data-recipe="Ingredients + Cooking Instructions for Food 5">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Food Name</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Food Name 6" 
+           data-desc="Brief description of food 6." 
+           data-recipe="Ingredients + Cooking Instructions for Food 6">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Food Name</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+
+      <div class="food-card" 
+           data-name="Food Name 7" 
+           data-desc="Brief description of food 7." 
+           data-recipe="Ingredients + Cooking Instructions for Food 7">
+        <div class="thumb">Image of food</div>
+        <div class="card-info">
+          <strong>Food Name</strong>
+          <p>Brief description of food</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT BIG INFO BOX -->
+    <main class="detail-panel">
+      <div class="detail-top">
+        <div class="detail-image">Image of food</div>
+        <div class="detail-meta">
+          <div class="detail-name" id="detail-name">Chicken Stir Fry</div>
+          <div class="detail-desc" id="detail-desc">Quick high-protein vegetable and chicken skillet.</div>
+        </div>
+      </div>
+      <div class="detail-recipe" id="detail-recipe">Ingredients: Chicken breast, bell peppers, broccoli, soy sauce.
+
+Instructions: Cook chicken in hot oil, add vegetables, toss with sauce.</div>
+    </main>
+
+  </div>
+
+  <!-- MINIMAL CLICK HANDLER -->
+  <script>
+    const cards = document.querySelectorAll('.food-card');
+    const detailName = document.getElementById('detail-name');
+    const detailDesc = document.getElementById('detail-desc');
+    const detailRecipe = document.getElementById('detail-recipe');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        detailName.textContent = card.dataset.name;
+        detailDesc.textContent = card.dataset.desc;
+        detailRecipe.textContent = card.dataset.recipe;
+      });
+    });
+  </script>
+
+</body>
+</html>
