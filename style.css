@@ -35,13 +35,13 @@ header h1 {
   text-align: center;
 }
 
-.header-status {
+/* .header-status {
   position: absolute;
   right: 0;
   display: flex;
   gap: 15px;
   align-items: center;
-}
+} */
 
 /* Main 3-Column Grid */
 .dashboard-layout {
