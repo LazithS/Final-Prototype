@@ -44,13 +44,13 @@ function displayInventory() {
 }
 
 // Simulates the fridge scanning its contents
-function scnaFridge() {
+function scanFridge() {
   const addedItems = scannedInventory.filter(scanned => !inventory.some(item => item.name === scanned.name));
-  const removeItems = iventory.filter(item => !scannedIventory.some(scanned => scanned.name === item.name));
+  const removeItems = inventory.filter(item => !scannedInventory.some(scanned => scanned.name === item.name));
 
   inventory = scannedInventory.map(item => ({ ...item }));
 
-  displayIventory();
+  displayInventory();
 
   //updates other applicaiton information
   generateMealPlan();
@@ -107,17 +107,17 @@ function getAvailableIngredients(recipe) {
 // generates meal plan based on inventory
 function generateMealPlan() {
   const mealPlan = recipes.map(recipes => {
-    const available = getAvailableIngredients(recipe);
-    const missing = recipe.ingredients.filter(ingredient => !available.includes(ingredient));
+    const available = getAvailableIngredients(recipes);
+    const missing = recipes.ingredients.filter(ingredient => !available.includes(ingredient));
   return {
-      ...recipe,
+      ...recipes,
       available,
       missing
     };
   });
 
   displayMealPlan(mealPlan);
-  generateGrocery(mealPlan);
+  generateGroceryList(mealPlan);
   
   return mealPlan;
 }
@@ -140,7 +140,7 @@ function displayMealPlan(mealPlan) {
     <span>Automatically generated</span>
   </div>
 
-  ${mealPlan.map((meal, index) => `
+  {mealPlan.map((meal, index) => `
             <div class="alert-item">
                 <div>
                     <strong>${meal.name}</strong>
@@ -194,7 +194,7 @@ function generateGroceryList(mealPlan) {
   });
 
   groceryList = missingItems;
-  updateDashBoard();
+  updateDashboard();
 }
 
 // Displays grocery list
@@ -327,7 +327,7 @@ function dispenseDrink() {
 
 // display inital information
 document.addEventListener("DOMContentLoaded", function () {
-  displayIventory();
+  displayInventory();
   generateMealPlan();
   displayAlerts();
   updateDashboard();
