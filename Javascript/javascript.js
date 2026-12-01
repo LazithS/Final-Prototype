@@ -44,7 +44,7 @@ function displayInventory() {
 }
 
 // Simulates the fridge scanning its contents
-fucntion scnaFridge() {
+function scnaFridge() {
   const addedItems = scannedInventory.filter(scanned => !inventory.some(item => item.name === scanned.name));
   const removeItems = iventory.filter(item => !scannedIventory.some(scanned => scanned.name === item.name));
 
@@ -163,7 +163,7 @@ function displayMealPlan(mealPlan) {
 }
 
 // displays individual meal infromation
-fucntion viewMeal(index) {
+function viewMeal(index) {
   const meal = generateMealPlan()[index];
   const instructions = meal.instructions.map((step, index) => `${index+1}. ${step}`).join("\n");
 
@@ -254,7 +254,7 @@ function displayAlerts() {
 // -------------------------
 
 // simulate sending updates to mobile app
-fucnction syncWithPhone() {
+function syncWithPhone() {
   alert(
     "Synchronization complete!\n\n" +
     "Your phone has received:\n" +
