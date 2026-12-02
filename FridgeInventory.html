@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fridge Oracle - Fridge Inventory</title>
+  <link rel="stylesheet" href="FridgeInventoryStyle.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header>
+    <a href="index.html" class="home-btn">&lt; Home</a>
+    <h1>Fridge Oracle</h1>
+    <div class="header-status">
+      <span>Secure Mode</span>
+      <span>|</span>
+      <time id="current-time"></time>
+    </div>
+  </header>
+
+  <!-- SINGLE PANEL FRIDGE INVENTORY -->
+  <main class="panel main-content">
+    
+    <!-- Header & Filter Buttons -->
+    <section class="inventory-header">
+      <div>
+        <h2>Fridge Inventory</h2>
+        <p>Current items inside your fridge, quantities, and freshness status.</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="pill-btn active" data-filter="all">All</button>
+        <button type="button" class="pill-btn" data-filter="fresh">Fresh</button>
+        <button type="button" class="pill-btn" data-filter="expiring">Expiring Soon</button>
+        <button type="button" class="pill-btn" data-filter="unknown">Unknown</button>
+      </div>
+    </section>
+
+    <!-- Scrollable Inventory List -->
+    <section class="card inventory-feed-card">
+      <div class="inventory-list" id="inventory-list">
+        
+        <div class="inventory-item" data-status="fresh">
+          <div class="item-main">
+            <span class="tag tag-fresh">Fresh</span>
+            <div>
+              <strong>Milk</strong>
+              <p><small>1 carton • Door Rack</small></p>
+            </div>
+          </div>
+          <span class="item-expiry">Expires in 6 days</span>
+        </div>
+
+        <div class="inventory-item" data-status="expiring">
+          <div class="item-main">
+            <span class="tag tag-expiring">Expiring</span>
+            <div>
+              <strong>Spinach</strong>
+              <p><small>1 bag • Shelf 2</small></p>
+            </div>
+          </div>
+          <span class="item-expiry">Expires in 2 days</span>
+        </div>
+
+        <div class="inventory-item" data-status="expiring">
+          <div class="item-main">
+            <span class="tag tag-urgent">Today</span>
+            <div>
+              <strong>Berries</strong>
+              <p><small>1 container • Crisper Drawer</small></p>
+            </div>
+          </div>
+          <span class="item-expiry">Expires today</span>
+        </div>
+
+        <div class="inventory-item" data-status="fresh">
+          <div class="item-main">
+            <span class="tag tag-fresh">Fresh</span>
+            <div>
+              <strong>Eggs</strong>
+              <p><small>6 count • Top Shelf</small></p>
+            </div>
+          </div>
+          <span class="item-expiry">Expires in 10 days</span>
+        </div>
+
+        <div class="inventory-item" data-status="unknown">
+          <div class="item-main">
+            <span class="tag tag-unknown">Unknown</span>
+            <div>
+              <strong>Cheese</strong>
+              <p><small>1 block • Deli Drawer</small></p>
+            </div>
+          </div>
+          <span class="item-expiry">No expiration date</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIVE CLOCK & FILTER SCRIPT -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const datePart = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+      const timePart = now.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+      const timeEl = document.getElementById('current-time');
+      timeEl.textContent = `${datePart} • ${timePart}`;
+      timeEl.setAttribute('datetime', now.toISOString());
+    }
+
+    updateClock();
+    setTimeout(() => {
+      updateClock();
+      setInterval(updateClock, 60000);
+    }, (60 - new Date().getSeconds()) * 1000);
+
+    const filterButtons = document.querySelectorAll('#filter-bar .pill-btn');
+    const inventoryItems = document.querySelectorAll('.inventory-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        inventoryItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.status === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
