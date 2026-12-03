@@ -1,176 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  --teal-900: #0b3d4a;
+  --teal-700: #0f6c7d;
+  --teal-500: #14a3b8;
+  --teal-100: #d9f4f7;
+  --mint:     #2ec4a6;
+  --bg:       #eef7f8;
+  --surface:  #ffffff;
+  --border:   #d6e6ea;
+  --text:     #12303a;
+  --muted:    #5b7680;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-sm: 0 2px 6px rgba(15, 108, 125, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 108, 125, 0.12);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
 }
 
 body {
-  background-color: #d8d8d8;
+  background:
+    radial-gradient(circle at 0% 0%, #c9eef3 0, transparent 40%),
+    radial-gradient(circle at 100% 100%, #ffe9d6 0, transparent 35%),
+    var(--bg);
+  color: var(--text);
   height: 100vh;
+  padding: 20px;
   display: flex;
   flex-direction: column;
+  gap: 20px;
   overflow: hidden;
 }
 
-/* Header */
+/* ---------- Header ---------- */
 header {
   position: relative;
-  background-color: #c2caf2;
-  height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-}
-
-.home-btn {
-  position: absolute;
-  left: 16px;
-  width: 95px;
-  height: 52px;
-  background-color: #777777;
-  color: #1a1a1a;
-  text-decoration: none;
-  font-size: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 64px;
+  padding: 0 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--teal-900), var(--teal-700) 55%, var(--teal-500));
+  box-shadow: var(--shadow-md);
+  color: #fff;
 }
 
 header h1 {
-  font-size: 1.4rem;
-  font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
 }
+header h1::before { content: "❄ "; color: var(--teal-100); }
 
-/* Main Two-Column Area */
+.home-btn {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.home-btn:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-50%) scale(1.06); }
+
+/* ---------- Two-column area ---------- */
 .container {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 340px 1fr;
-  gap: 24px;
-  padding: 20px;
-  height: calc(100vh - 75px);
+  gap: 20px;
 }
 
-/* Left Scrollable List */
+/* ---------- Recipe list (left) ---------- */
 .food-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   overflow-y: auto;
-  padding-left: 14px;
-  direction: rtl; /* Places scrollbar on the left edge as sketched */
+  padding: 4px 6px 4px 4px;
 }
 
 .food-card {
-  direction: ltr; /* Keeps text left-to-right */
-  background-color: #777777;
-  color: #ffffff;
-  padding: 14px;
   display: flex;
   align-items: center;
   gap: 14px;
-  cursor: pointer;
   flex-shrink: 0;
+  padding: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.food-card:hover,
+.food-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
 .food-card.active {
-  background-color: #5f5f5f;
+  border-color: var(--teal-500);
+  background: linear-gradient(135deg, var(--teal-100), #ffffff);
 }
 
 .thumb {
   width: 68px;
   height: 54px;
-  background-color: #d8d8d8;
-  color: #1a1a1a;
-  font-size: 0.75rem;
-  font-weight: bold;
-  text-align: center;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4px;
-  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--teal-700);
+  background: var(--teal-100);
+  border-radius: 10px;
 }
 
 .card-info strong {
   display: block;
-  font-size: 0.9rem;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--teal-900);
 }
 
 .card-info p {
   font-size: 0.8rem;
+  color: var(--muted);
 }
 
-/* Right Big Info Box */
+/* ---------- Detail panel (right) ---------- */
 .detail-panel {
-  background-color: #777777;
-  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  height: 100%;
+  min-height: 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .detail-top {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  flex: 1;
+  flex: 0 0 40%;
+  min-height: 0;
 }
 
 .detail-image {
-  background-color: #d8d8d8;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  font-size: 2.2rem;
-  font-weight: bold;
   padding: 20px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--teal-700);
+  background: linear-gradient(135deg, var(--teal-100), #fff3e6);
+  border: 2px dashed var(--teal-500);
+  border-radius: var(--radius-md);
 }
 
 .detail-meta {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: center;
+  gap: 12px;
 }
 
 .detail-name {
-  background-color: #d8d8d8;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 2rem;
-  font-weight: bold;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--teal-900);
 }
 
 .detail-desc {
-  background-color: #d8d8d8;
-  flex: 1;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 1.8rem;
-  font-weight: bold;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .detail-recipe {
-  background-color: #d8d8d8;
   flex: 1;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: bold;
-  white-space: pre-line;
+  min-height: 0;
+  padding: 22px 24px;
   overflow-y: auto;
+  white-space: pre-line;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--text);
+  background: var(--bg);
+  border-left: 5px solid var(--mint);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 800px) {
+  body { height: auto; overflow: auto; }
+  .container { grid-template-columns: 1fr; }
+  .food-list { max-height: 260px; }
+  .detail-top { grid-template-columns: 1fr; flex: none; }
+  .detail-image { min-height: 140px; }
 }
