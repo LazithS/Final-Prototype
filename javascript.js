@@ -33,7 +33,7 @@ function displayInventory() {
     nameCell.textContent = item.name;
     
     const quantityCell = document.createElement("td");
-    quantityCell.textContent = item.quanity;
+    quantityCell.textContent = item.quantity;
     
     const statusCell = document.createElement("td");
     statusCell.textContent = item.status;
@@ -46,7 +46,8 @@ function displayInventory() {
 // Simulates the fridge scanning its contents
 function scanFridge() {
   const addedItems = scannedInventory.filter(scanned => !inventory.some(item => item.name === scanned.name));
-  const removeItems = inventory.filter(item => !scannedInventory.some(scanned => scanned.name === item.name));
+  message += "New items detected: " + (addedItems.map(item => item.name).join(", ") || "None");
+  const removedItems = inventory.filter(item => !scannedInventory.some(scanned => scanned.name === item.name));
 
   inventory = scannedInventory.map(item => ({ ...item }));
 
@@ -105,20 +106,18 @@ function getAvailableIngredients(recipe) {
 }
 
 // generates meal plan based on inventory
-function generateMealPlan() {
-  const mealPlan = recipes.map(recipes => {
-    const available = getAvailableIngredients(recipes);
-    const missing = recipes.ingredients.filter(ingredient => !available.includes(ingredient));
-  return {
-      ...recipes,
-      available,
-      missing
-    };
+function buildMealPlan() {
+  return recipes.map(recipe => {
+    const available = getAvailableIngredients(recipe);
+    const missing = recipe.ingredients.filter(ingredient => !available.includes(ingredient));
+    return { ...recipe, available, missing };
   });
+}
 
+function generateMealPlan() {
+  const mealPlan = buildMealPlan();
   displayMealPlan(mealPlan);
   generateGroceryList(mealPlan);
-  
   return mealPlan;
 }
 
@@ -134,7 +133,7 @@ function displayMealPlan(mealPlan) {
 
     document.querySelector(".main-content").appendChild(planSection);
   }
-  planSection.innerHTML = 
+  planSection.innerHTML = `
   <div class="card-header">
     <h3>Your Meal Plan</h3>
     <span>Automatically generated</span>
@@ -154,7 +153,7 @@ function displayMealPlan(mealPlan) {
                     View Meal
                 </button>
             </div>
-        `).join("")};
+        ).join("")}
   planSection.querySelectorAll(".view-meal-btn").forEach(button => {
             button.addEventListener("click", () => {
                 viewMeal(Number(button.dataset.index));
@@ -164,7 +163,7 @@ function displayMealPlan(mealPlan) {
 
 // displays individual meal infromation
 function viewMeal(index) {
-  const meal = generateMealPlan()[index];
+  const meal = buildMealPlan()[index];
   const instructions = meal.instructions.map((step, index) => `${index+1}. ${step}`).join("\n");
 
   alert(
@@ -183,10 +182,10 @@ let groceryList = [];
 
 // generated grocery list from meal plan
 function generateGroceryList(mealPlan) {
-  const missingItem = [];
+  const missingItems = [];
 
   mealPlan.forEach(meal => {
-    meal.missing,forEach(ingredient => {
+    meal.missing.forEach(ingredient => {
       if (!missingItems.includes(ingredient)) {
         missingItems.push(ingredient);
       }
@@ -214,7 +213,9 @@ function displayGroceryList() {
 
 function updateDashboard() {
   const cards = document.querySelectorAll(".kpi-grid .card");
-  cards[0].querySelector("strong").textContent = `${groceryList.length} Items`;
+  cards[0].querySelector("strong").textContent = `${groceryList.length} ${groceryList.length === 1 ? "Item" : "Items"}`;
+  <h3>Alerts &amp; Notifications</h3>
+  <a href="ActivityLog.html" class="pill-btn">See All &rarr;</a>
 
   const expiringItems = inventory.filter(item => item.status.toLowerCase().includes("expires"));
   cards[1].querySelector("strong").textContent = `${expiringItems.length} Expiring Soon`;
@@ -344,10 +345,10 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   // privacy checkbox
-  document.querySelector(".privacy-toggle input").addEventListener("change", togglePrivacy);
+  document.querySelector(".privacy-toggle input").addEventListener("change", privacy);
 
   //quick action buttons
-  const actionButtons = document.querySelector(".action-btn");
+  const actionButtons = document.querySelectorAll(".action-btn");
 
   // Button 1: Dispense Drink
     actionButtons[0].addEventListener("click", dispenseDrink);
